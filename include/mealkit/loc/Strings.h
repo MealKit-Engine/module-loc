@@ -32,7 +32,7 @@ public:
     void load(std::string language, std::string fallback);
     void update(f64 dt);
     const std::string& language() const;
-    // Languages present in assets/strings (language picker in the settings screen)
+    // Languages present in assets/strings (language picker in the settings screen), without the editor.<code>.txt tables (names of the game's fields)
     std::vector<std::string> languages() const;
 
     // String for the key. Key name if missing (one warning). Valid until the file is reread (don't keep it)
