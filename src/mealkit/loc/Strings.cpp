@@ -210,7 +210,8 @@ std::vector<std::string> Strings::languages() const {
     std::vector<std::string> out;
     const std::string dir = findAsset(std::string("assets/") + kStringsFolder);
     if (dir.empty()) return out;
-    for (const std::string& f : listFiles(dir, ".txt")) out.push_back(f.substr(0, f.size() - 4));
+    for (const std::string& f : listFiles(dir, ".txt"))
+        if (f.rfind("editor.", 0) != 0) out.push_back(f.substr(0, f.size() - 4)); // editor.<code>.txt: the editor's names for the game's fields
     return out;
 }
 

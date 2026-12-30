@@ -53,6 +53,8 @@ TEST_CASE(loc, strings_table) {
     TEST_CHECK(loc::readStringsFile(dir + "/assets/strings/ko.txt", entries, &errors) && entries.size() == 3);
     TEST_CHECK(errors.find("line 5") != std::string::npos && entries[2].value == "한 줄\n두 줄" && entries[2].line == 4);
 
+    TEST_CHECK(writeTextFile(dir + "/assets/strings/editor.ko.txt", "Jump power (m/s) = 점프 힘 (m/s)\n")); // the editor's, not a language of the game
+
     loc::Strings s;
     s.load("en", "ko");
     TEST_CHECK(s.language() == "en" && s.get("menu.start") == "Start");
